@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحتك الشخصية</title>
+
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .content {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            backdrop-filter: blur(3px);
+        }
+
+        /* صورة الأفاتار */
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .social {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .social img {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .social img:hover {
+            transform: scale(1.15);
+        }
+
+        .music-controls {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .music-controls button {
+            background: rgba(0,0,0,0.5);
+            border: 1px solid #fff;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .music-controls button:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+    </style>
+</head>
+<body>
+
+    <video autoplay loop muted id="bg-video">
+        <source src="C:\Users\Admin\Downloads\FxXRkqXfhYM.mp4" type="video/mp4">
+    </video>
+
+    <audio id="bg-music" loop>
+        <source src="C:\Users\Admin\Downloads\FxXRkqXfhYM.m4a" type="audio/mp3">
+    </audio>
+
+    <div class="music-controls">
+        <button id="playPauseBtn">تشغيل</button>
+        <button id="volUp">🔊 +</button>
+        <button id="volDown">🔉 -</button>
+    </div>
+
+    <script>
+        const music = document.getElementById("bg-music");
+        const playPauseBtn = document.getElementById("playPauseBtn");
+        const volUp = document.getElementById("volUp");
+        const volDown = document.getElementById("volDown");
+
+        playPauseBtn.addEventListener("click", () => {
+            if (music.paused) {
+                music.play();
+                playPauseBtn.textContent = "إيقاف";
+            } else {
+                music.pause();
+                playPauseBtn.textContent = "تشغيل";
+            }
+        });
+
+        volUp.addEventListener("click", () => {
+            if (music.volume < 1) {
+                music.volume = Math.min(music.volume + 0.1, 1);
+            }
+        });
+
+        volDown.addEventListener("click", () => {
+            if (music.volume > 0) {
+                music.volume = Math.max(music.volume - 0.1, 0);
+            }
+        });
+
+        document.addEventListener("click", () => {
+            music.play().catch(() => {});
+        }, { once: true });
+    </script>
+
+    <div class="content">
+
+        <!-- الأفاتار -->
+        <img src="C:\Users\Admin\Downloads\download (1).jpeg" alt="Avatar" class="avatar">
+
+        <h1></h1>ِAmmar</h1>
+
+        <div class="social">
+
+            <!-- Instagram -->
+            <a href="https://instagram.com/6,966_" target="_blank">
+                <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png">
+            </a>
+
+            <!-- Snapchat -->
+            <a href="https://www.snapchat.com/add/i1n7l" target="_blank">
+                <img src="https://cdn-icons-png.flaticon.com/512/3670/3670160.png">
+            </a>
+
+            <!-- Discord -->
+            <a href="https://discord.com/users/6.966" target="_blank">
+                <img src="https://cdn-icons-png.flaticon.com/512/3670/3670157.png">
+            </a>
+
+        </div>
+    </div>
+
+</body>
+</html>
